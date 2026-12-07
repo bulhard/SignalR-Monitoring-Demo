@@ -15,10 +15,9 @@ builder.Services.AddCors(options =>
         policy =>
         {
             policy
+                .WithOrigins("http://localhost:5173")
                 .AllowAnyMethod()
-                .AllowAnyHeader()
-                .AllowCredentials()
-                .SetIsOriginAllowed(_ => true);
+                .AllowAnyHeader();
         });
 });
 

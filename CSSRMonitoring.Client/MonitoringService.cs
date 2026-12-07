@@ -35,9 +35,8 @@ namespace CSSRMonitoring.Client
         public Task ReportSensorDataAsync(SensorState state, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("Reporting sensor data for {ClientId}: Temp={Temperature}, Humidity={Humidity}", state.ClientId, state.Temperature, state.Humidity);
-            
-            _connection.InvokeAsync("ReportSensorData", state, cancellationToken);
-            return Task.CompletedTask;
+
+            return _connection.InvokeAsync("ReportSensorData", state, cancellationToken);
         }
 
         public ValueTask DisposeAsync() => _connection.DisposeAsync();

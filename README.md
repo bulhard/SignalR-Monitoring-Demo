@@ -8,7 +8,7 @@ A small real-time monitoring sample built with .NET and ASP.NET Core SignalR. Th
 | --- | --- |
 | `CSSRMonitoring.Server` | ASP.NET Core host, SignalR hub, HTTP API, and in-memory sensor-state repository. |
 | `CSSRMonitoring.Client` | .NET Worker Service that connects to the hub, tracks received state, and periodically sends simulated readings. |
-| `CSSMonitoring.Shared` | Shared `SensorState` model used by the server and client. |
+| `CSSMonitoring.Shared` | Shared `SensorState` model used by the server and .NET client. |
 
 ## Requirements
 
@@ -81,5 +81,4 @@ The client-side `MonitoringService` owns the SignalR connection, registers these
 
 - Sensor states are kept in a process-local, in-memory collection. They are lost when the server restarts, and multiple server instances would not share state. Use a persistent/shared store for production or multi-instance deployments.
 - The client uses generated sample readings and a fixed hub URL; it is not configured for real sensors or environment-specific endpoints.
-- The server's `React` CORS policy currently permits any origin, method, and header while allowing credentials. Restrict allowed origins and review authentication/authorization before exposing the service outside a trusted development environment.
 - No sensor validation, authentication, authorization, persistence, or automated test project is currently included.
