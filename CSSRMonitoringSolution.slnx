@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CSSMonitoring.Shared/CSSMonitoring.Shared.csproj" />
+  <Project Path="CSSRMonitoring.Client/CSSRMonitoring.Client.csproj" />
+  <Project Path="CSSRMonitoring.Server/CSSRMonitoring.Server.csproj" />
+</Solution>
