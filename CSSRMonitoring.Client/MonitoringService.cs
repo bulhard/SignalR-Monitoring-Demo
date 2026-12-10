@@ -27,19 +27,30 @@ namespace CSSRMonitoring.Client
             _connection.On<SensorState>("UpdateAccepted", HandleUpdateAccepted);
         }
 
-        public IReadOnlyCollection<SensorState> CurrentState => _currentState.Values.ToArray();
+        public IReadOnlyCollection<SensorState> CurrentState
+        {
+            get
+            {
+                return _currentState.Values.ToArray();
+            }
+        }
 
-        public Task StartAsync(CancellationToken cancellationToken = default) =>
-            _connection.StartAsync(cancellationToken);
+        public Task StartAsync(CancellationToken cancellationToken = default)
+        {
+            return _connection.StartAsync(cancellationToken);
+        }
 
         public Task ReportSensorDataAsync(SensorState state, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("Reporting sensor data for {ClientId}: Temp={Temperature}, Humidity={Humidity}", state.ClientId, state.Temperature, state.Humidity);
 
-            return _connection.InvokeAsync("ReportSensorData", state, cancellationToken);
+            return _connection.SendAsync("ReportSensorData", state, cancellationToken);
         }
 
-        public ValueTask DisposeAsync() => _connection.DisposeAsync();
+        public ValueTask DisposeAsync()
+        {
+            return _connection.DisposeAsync();
+        }
 
         private Task HandleCurrentState(SensorState[] states)
         {
@@ -64,6 +75,9 @@ namespace CSSRMonitoring.Client
             return Task.CompletedTask;
         }
 
-        private void Track(SensorState state) => _currentState[state.ClientId] = state;
+        private void Track(SensorState state)
+        {
+            _currentState[state.ClientId] = state;
+        }
     }
 }
