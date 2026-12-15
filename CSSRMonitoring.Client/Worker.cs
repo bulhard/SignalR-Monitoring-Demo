@@ -36,7 +36,7 @@ namespace CSSRMonitoring.Client
             {
                 ClientId = _clientId,
                 Temperature = 20 + Random.Shared.NextDouble() * 10,
-                Humidity = 40 + Random.Shared.NextDouble() * 30,
+                Humidity = 40 + Random.Shared.NextDouble() * 29,
                 HasPower = true,
                 LastUpdateUtc = DateTime.UtcNow
             };
