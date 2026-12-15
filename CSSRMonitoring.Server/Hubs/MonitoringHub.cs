@@ -23,6 +23,7 @@ namespace CSSRMonitoring.Server.Hubs
             await base.OnConnectedAsync();
         }
 
+        // Method to handle incoming sensor data from clients
         public async Task ReportSensorData(SensorState state)
         {
             state.LastUpdateUtc = DateTime.UtcNow;
