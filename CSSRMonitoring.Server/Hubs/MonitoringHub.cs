@@ -6,14 +6,24 @@ namespace CSSRMonitoring.Server.Hubs
 {
     public class MonitoringHub : Hub
     {
+        #region Private properties
+
         private readonly ISensorStateRepository _repository;
         private readonly ILogger<MonitoringHub> _logger;
+
+        #endregion
+
+        #region Constructors
 
         public MonitoringHub(ISensorStateRepository repository, ILogger<MonitoringHub> logger)
         {
             _repository = repository;
             _logger = logger;
         }
+
+        #endregion
+
+        #region Public methods
 
         public override async Task OnConnectedAsync()
         {
@@ -39,5 +49,7 @@ namespace CSSRMonitoring.Server.Hubs
             // Notify the sender that their update was accepted
             await Clients.Caller.SendAsync("UpdateAccepted", state);
         }
+
+        #endregion
     }
 }

@@ -14,6 +14,8 @@ namespace CSSRMonitoring.Client
 
         #endregion
 
+        #region Constructors
+
         public MonitoringService(ILogger<MonitoringService> logger)
         {
             _logger = logger;
@@ -26,6 +28,10 @@ namespace CSSRMonitoring.Client
             _connection.On<SensorState>("SensorUpdated", HandleSensorUpdated);
             _connection.On<SensorState>("UpdateAccepted", HandleUpdateAccepted);
         }
+
+        #endregion
+
+        #region Public methods and properties
 
         public IReadOnlyCollection<SensorState> CurrentState
         {
@@ -51,6 +57,10 @@ namespace CSSRMonitoring.Client
         {
             return _connection.DisposeAsync();
         }
+
+        #endregion
+
+        #region Private methods
 
         private Task HandleCurrentState(SensorState[] states)
         {
@@ -79,5 +89,7 @@ namespace CSSRMonitoring.Client
         {
             _currentState[state.ClientId] = state;
         }
+
+        #endregion
     }
 }
